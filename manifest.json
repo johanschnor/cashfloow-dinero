@@ -1,0 +1,96 @@
+{
+  "manifest_version": "0.3",
+  "name": "cashfloow-dinero",
+  "display_name": "Cashfloow til Dinero",
+  "version": "1.0.0",
+  "description": "Likviditetsprognose, kunder der binder penge, leverandører og salgsprognose fra Dinero. Privatpersoner er skjult.",
+  "long_description": "Cashfloow til Dinero giver Claude færdige analyser af regnskabet i stedet for rå data: 13 ugers likviditetsprognose med risiko, hvilke kunder der binder penge eller er blevet langsommere til at betale, leverandører der betales for tidligt, salgsprognoser med målt usikkerhed og mulige dobbeltfakturaer.\n\nUdvidelsen kører på din egen computer og læser kun: den ændrer aldrig noget i Dinero. Privatpersoner vises som koder, så Claude ikke ser navnene. Telefon, mail og adresser hentes slet ikke.\n\nKræver Dinero Pro eller Total og dine egne nøgler (Integrationer → Se og opret API-nøgler → Personlig integration). Første hentning kan tage flere minutter, fordi Dinero tillader 60 kald i minuttet. Eksempeldata virker uden nøgler.\n\nIkke tilknyttet Dinero eller Visma.",
+  "author": {
+    "name": "johanschnor",
+    "url": "https://johanschnor.github.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johanschnor/cashfloow-dinero"
+  },
+  "homepage": "https://github.com/johanschnor/cashfloow-dinero",
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": [
+    "dinero",
+    "likviditet",
+    "regnskab",
+    "debitorer",
+    "cash-flow",
+    "gdpr"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "mcp-server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/mcp-server.js"
+      ],
+      "env": {
+        "DINERO_CLIENT_ID": "${user_config.client_id}",
+        "DINERO_CLIENT_SECRET": "${user_config.client_secret}",
+        "DINERO_API_KEY": "${user_config.api_key}",
+        "DINERO_ORGANIZATION_ID": "${user_config.organization_id}",
+        "CASHFLOOW_PRIVACY": "${user_config.privacy}",
+        "CASHFLOOW_LANG": "${user_config.english}"
+      }
+    }
+  },
+  "user_config": {
+    "client_id": {
+      "type": "string",
+      "title": "Client id",
+      "description": "Fra Dinero: Integrationer → Se og opret API-nøgler → Personlig integration.",
+      "required": false
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "Client secret",
+      "description": "Fra samme side i Dinero.",
+      "required": false,
+      "sensitive": true
+    },
+    "api_key": {
+      "type": "string",
+      "title": "API-nøgle",
+      "description": "API-nøglen til virksomheden i Dinero.",
+      "required": false,
+      "sensitive": true
+    },
+    "organization_id": {
+      "type": "string",
+      "title": "Firma-ID (valgfri)",
+      "description": "Kun nødvendig, hvis nøglerne giver adgang til flere virksomheder. Tallet i adressen på app.dinero.dk.",
+      "required": false
+    },
+    "privacy": {
+      "type": "boolean",
+      "title": "Skjul privatpersoner",
+      "description": "Privatpersoner vises som koder, fx [[PERSON_1]], så Claude aldrig ser navnene. Firmanavne vises. Anbefales.",
+      "default": true,
+      "required": false
+    },
+    "english": {
+      "type": "boolean",
+      "title": "English",
+      "description": "Tools and answers in English. Slået fra = dansk.",
+      "default": false,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

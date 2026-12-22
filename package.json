@@ -1,0 +1,31 @@
+{
+  "name": "cashfloow-dinero",
+  "version": "1.0.0",
+  "mcpName": "io.github.johanschnor/cashfloow-dinero",
+  "description": "MCP server that gives Claude finished analyses of cash flow, receivables, suppliers and sales from Dinero. Private persons are hidden by default. Danish or English.",
+  "license": "MIT",
+  "author": "johanschnor (https://johanschnor.github.io)",
+  "type": "module",
+  "main": "mcp-server.js",
+  "bin": { "cashfloow-dinero": "mcp-server.js" },
+  "files": ["mcp-server.js", "lib/", "README.md", "LICENSE"],
+  "scripts": {
+    "start": "node mcp-server.js",
+    "check": "node mcp-server.js --check",
+    "test": "node scripts/test.mjs",
+    "build:mcpb": "node scripts/build-mcpb.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["accounting", "cash-flow", "claude", "debitorer", "dinero", "gdpr", "likviditet", "likviditetsprognose", "mcp", "mcp-server", "model-context-protocol", "privacy", "regnskab"],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cashfloow": "1.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": { "@anthropic-ai/mcpb": "2.1.2" },
+  "overrides": { "tmp": "^0.2.7" },
+  "repository": { "type": "git", "url": "git+https://github.com/johanschnor/cashfloow-dinero.git" },
+  "homepage": "https://github.com/johanschnor/cashfloow-dinero#readme",
+  "bugs": { "url": "https://github.com/johanschnor/cashfloow-dinero/issues" }
+}
