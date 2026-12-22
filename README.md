@@ -20,8 +20,9 @@ Ikke tilknyttet Dinero eller Visma.
 - **Telefon, mail og adresser hentes ikke.**
 - **Intet mellemled.** Data går fra Dinero til din computer. Analysernes resultater går til Claude.
 - **Lokal cache.** Betalte bilag huskes i `~/.cashfloow/`, så de ikke skal hentes igen: id'er, datoer og beløb, ingen navne og ingen nøgler. Slå den fra med `CASHFLOOW_CACHE=off`.
+- **Lokal log.** `~/.cashfloow/audit.jsonl` viser, hvornår hvert værktøj blev kaldt, og hvor mange værdier der blev skjult, aldrig selve værdierne. Slå den fra med `CASHFLOOW_AUDIT_LOG=off`.
 
-Privat-tilstand kan slås fra med `CASHFLOOW_PRIVACY=off`. `CASHFLOOW_AUDIT_LOG=/sti/til/log.jsonl` skriver en log over hvert kald.
+Privat-tilstand kan slås fra med `CASHFLOOW_PRIVACY=off`.
 
 ## Kom i gang
 
